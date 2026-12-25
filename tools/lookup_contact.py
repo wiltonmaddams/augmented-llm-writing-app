@@ -43,7 +43,7 @@ def lookup_contact(contact_name_or_job_title):
             available = list(contacts.keys())
             return {
                 "status": "not_found",
-                "message": f"Contact '{contact_name}' not found",
+                "message": f"Contact or Job Title '{contact_name_or_job_title}' not found",
                 "available_contacts": available,
             }
     # Broadly catching all exceptions for now - would add
