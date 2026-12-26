@@ -7,9 +7,7 @@
 
 This repository contains the code of a web application built with the [Streamlit](https://streamlit.io/) framework. It allows a fictitious HR professional to chat with an [OpenAI](https://openai.com/) LLM that can use custom tools to read, create, edit, and delete sections of a company's employee handbook, as well as look up contact information in a team directory. Every tool the assistant uses is displayed in the chat, so you can see exactly what it did and with what arguments.
 
-<!--
-> View the deployed application here: [HR Employee Handbook Manager](https://augmented-llm-writing-app-.streamlit.app)
--->
+> View the deployed application here: [HR Employee Handbook Manager](https://augmented-llm-writing-app-2g6fess8zhzhzf3we6hncm.streamlit.app)
 
 ## 🗂️ Table of Contents
 
