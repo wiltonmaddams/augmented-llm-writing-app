@@ -12,12 +12,6 @@ from utils import (
     handle_submit,
 )
 
-# Initialize an instance of the OpenAI client
-# Pass an `api_key` argument to the constructor
-# using Streamlit's secret storage mechanism
-# or set/load using your preferred method
-client = OpenAI(api_key=st.secrets["openai_api_key"])
-
 # Configure Streamlit page settings
 st.set_page_config(
     page_title="HR Employee Handbook Manager",
@@ -27,6 +21,12 @@ st.set_page_config(
 )
 
 # Initialize basic session state variables
+if "openai_client" not in st.session_state:
+    # Initialize an instance of the OpenAI client
+    # Pass an `api_key` argument to the constructor
+    # using Streamlit's secret storage mechanism
+    # or set/load using your preferred method
+    st.session_state.openai_client = OpenAI(api_key=st.secrets["openai_api_key"])
 if "messages" not in st.session_state:
     st.session_state.messages = []
 if "tool_calls" not in st.session_state:
@@ -82,7 +82,7 @@ elif prompt:
                 # Get completion with tool support
                 assistant_reply, updated_messages, tool_call_info = (
                     get_openai_completion_with_tools(
-                        client=client, messages=st.session_state.messages
+                        client=st.session_state.openai_client, messages=st.session_state.messages
                     )
                 )
                 if tool_call_info:
@@ -104,7 +104,7 @@ elif prompt:
                 # Update chat history with filtered messages
                 st.session_state.messages = filtered_messages
 
-                # If there was a tool call, store it, but indexed separately 
+                # If there was a tool call, store it, but indexed separately
                 # by message position
                 if tool_call_info:
                     # Find the assistant message that corresponds to this tool call
