@@ -3,7 +3,7 @@
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-app-FF4B4B?logo=streamlit&logoColor=white)
 ![OpenAI](https://img.shields.io/badge/OpenAI-API-412991?logo=openai&logoColor=white)
-![License](https://img.shields.io/badge/License-CC_Attribution_NonCommercial_4.0-green)
+![License](https://img.shields.io/badge/License-CC_Attribution_NonCommercial_4.0_International-green)
 
 This repository contains the code of a web application built with the [Streamlit](https://streamlit.io/) framework. It allows a fictitious HR professional to chat with an [OpenAI](https://openai.com/) LLM that can use custom tools to read, create, edit, and delete sections of a company's employee handbook, as well as look up contact information in a team directory. Every tool the assistant uses is displayed in the chat, so you can see exactly what it did and with what arguments.
 
